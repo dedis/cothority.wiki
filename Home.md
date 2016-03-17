@@ -20,7 +20,7 @@ Here is a list of the layers of the SDA, starting with the top-most layer:
 Here is a list of issues that need discussion. If you have an account, just chime in:
 
 * Refactoring
-  * [RefPublicPrivate] - what methods of Overlay and Node need to be public and which need to be private?
+  * [[RefPublicPrivate]] - what methods of Overlay and Node need to be public and which need to be private?
   * [RefOverlayNode] - can we somewhat merge part of our structure?
   * [RefResearch] - do we need to outsource some protocols to have a 'stable' and a 'development' SDA?
 * Enhancing
