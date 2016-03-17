@@ -1,18 +1,34 @@
-# Cothority
+# Cothority-SDA
 
-A new method of collectively signing messages over a large numbers of participants (>10'000)
+Secure Distributed API - a framework for research, simulation and deployment of crypto-related protocols.
 
-## Conode
+## Architecture
 
-The Cothority Node is a spin-off from the basic cothority-project to provide a standalone, easy-to-install version of a useful timestamper-service. Given a collection of conodes, you can send a hash from a file to be timestamped and wait for the conodes to sign on that hash. With that signature you can prove that your document has been created at a certain time.
+In SDA you define *Protocol*s that can send and receive messages. Each *Protocol* is instantiated when needed as a *ProtocolInstance*. As multiple protocols can be run at the same time, there can be more than one *ProtocolInstance* of the same Protocol. The SDA makes sure all messages get routed to the appropriate ProtocolInstance.
 
-For more information on usage, see https://github.com/DeDiS/cothority/tree/conode/app/conode
+Here is a list of the layers of the SDA, starting with the top-most layer:
 
-### Conode and Certificate Transparency
+* Node / ProtocolInstance - each ProtocolInstance is separate and can communicate with the other ProtocolInstances of the same run
+* Host / Overlay - the networking-part of the SDA where messages are handled and routed to the correct Node
+* Cothority - the binary running all protocols. When started it will wait for a message to start a ProtocolInstance
+* Server - can have one or more cothorities at the same time with different configurations
 
-A further project for conode is to write a plug-in to the CT-code at https://github.com/google/certificate-transparency to contact a conode-server for a signature of the SCT. See also https://tools.ietf.org/html/rfc6962#section-3.2
+# Development
 
-## Development
+## Discussion
+
+Here is a list of issues that need discussion. If you have an account, just chime in:
+
+* Refactoring
+  * [RefPublicPrivate] - what methods of Overlay and Node need to be public and which need to be private?
+  * [RefOverlayNode] - can we somewhat merge part of our structure?
+* Enhancing
+  * [EnEncrypt] - we need to encrypt the traffic - how?
+  * [EnGossiping] - how to communicate between nodes when nothing happens
+  * [EnTree] - add methods to get easily from a TreeNode to an Entity and back
+  * [EnConnections] - protocols might need UDP connections or IPv6 connections
+
+## Git-usage
 
 We use a **master**-branch for releases and a rolling **development** branch. Every feature should be done in a **feature**-branch. Two links that explain this model:
 
