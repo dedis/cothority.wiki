@@ -28,6 +28,9 @@ Here is a list of issues that need discussion. If you have an account, just chim
   * [[EnGossiping]] - how to communicate between nodes when nothing happens
   * [[EnTree]] - add methods to get easily from a TreeNode to an Entity and back
   * [[EnConnections]] - protocols might need UDP connections or IPv6 connections
+* API
+  * [[APIHighLevel]] - where starts 'high level' and what should be constant for the next few versions
+  * [[APILowLevel]] - where starts 'low level' and what should be constant for the next few versions
 
 ## Prototyping
 
