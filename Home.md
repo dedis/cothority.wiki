@@ -22,9 +22,9 @@ So you want to use one of our services and you are interested in one of our proj
 
 Privacy preserving, decentralized, distributed, blockchain-related, and lots of other buzzwords are covered with our Cothority-framework. Different projects are done using our framework in EPFL and other Universities. Here is some overview of what you can do and what not.
 
-* [[SDA_Architecture]] gives you a broad overview of how the different parts work together
-* [[Cothority_Template]] explains a very simple protocol/service/app that can be used as a template for further work
-* [[CoSi_Example]] shows you how the ideas of a paper have been implemented
+* [[SDAArchitecture]] gives you a broad overview of how the different parts work together
+* [[CothorityTemplate]] explains a very simple protocol/service/app that can be used as a template for further work
+* [[CoSiExample]] shows you how the ideas of a paper have been implemented
 * [[MyProtocol]] what to take care of if you want to do your own protocol
 * [[MyService]] how you can launch other protocols from a service and store data
 * [[MyApp]] create an app that interacts with a service or even starts its own Conode
