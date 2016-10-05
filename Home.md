@@ -7,9 +7,9 @@ The project offers a framework for research, simulation and deployment of crypto
 
 Our documentation is split in three: 
 
-* [[Users]], when all you want is to use one of our services
-* [[PhD]], for those of you who have an idea and want to implement it using Cothority
-* [[Developer]], hard-core hackers that want to make our code even better
+* **Users**, when all you want is to use one of our services
+* **PhD**, for those of you who have an idea and want to implement it using Cothority
+* **Developer**, hard-core hackers that want to make our code even better
 
 ## Users
 
