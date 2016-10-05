@@ -1,7 +1,7 @@
 # Cothority-SDA
 
-* [[Cothority]] - Collective Authority
-* [[SDA]] - Secure Distributed API
+* **Cothority** - Collective Authority
+* **SDA** - Secure Distributed API
 
 The project offers a framework for research, simulation and deployment of crypto-related protocols with an emphasis of decentralized, distributed protocols.
 
