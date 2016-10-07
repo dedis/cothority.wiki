@@ -16,6 +16,8 @@ Our documentation is split in three:
 So you want to use one of our services and you are interested in one of our projects:
 
 * [[CoSi]] - Collective Signing, where you can submit a hash of a document and get a collective signature on it
+* [[Cisc]] - Cisc Identity Skipchain, a distributed key/value storage handled by a permissioned, personal blockchain with an SSH-plugin
+* [[Scmgr]] - Skipchain Manager, if you want to dive in further using Skipchains and create your own root- and config-Skipchains
 * [[Conode]] - everybody can run his own personal conode that can be included in the global cothority-network
 
 ## PhD students
