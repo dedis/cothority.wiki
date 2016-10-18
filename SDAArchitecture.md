@@ -7,7 +7,6 @@ Outside applications can communicate with the SDA over the service-API which is 
 For more details, see
 
 * [[SDATerminology]]
-* [[Layers]]
 * [[Services]]
 * [[Protocols]]
 * [[Public conodes]]
