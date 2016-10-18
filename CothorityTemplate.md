@@ -30,7 +30,11 @@ At DEDIS-lab we love testing. We encourage you to http://agiledata.org/essays/td
 
 ## The big picture
 
-In the directory of the template you find the 
+In the directory of the template you find the following three parts:
+
+* protocol - in the template, the protocol is a children-counting protocol that returns the total number of children.
+* service - runs the protocol if the user calls it through the API
+* app - 
 
 ## A Protocol
 
