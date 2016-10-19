@@ -32,10 +32,10 @@ Privacy preserving, decentralized, distributed, blockchain-related, and lots of 
 
 So you want it all, go down to the base of the code and make it faster / more secure / better understandable. Or perhaps you see a bug and want to fix it yourself. Here is a list of places that can help you:
 
+* [[GoDoc|https://godoc.org/github.com/dedis/cothority]] entry point to the go-documentation
 * [[DevelopmentGuidelines]] technical aspects of programming in Cothority
 * [[Layers]] that are used in the framework
 * [[DirectoryScheme]] what is stored where
 * [[EntryIssues]] if you want to start with a small issue
-* [[GoDoc]] entry point to the go-documentation
 * [[Roadmap]] things we plan on doing
 * [[OpenIssues]] what we know to fail and how to work around it
