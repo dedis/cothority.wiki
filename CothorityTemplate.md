@@ -39,7 +39,7 @@ In the directory of the template you find the following three parts:
 For testing purposes, we also have three levels:
 
 * **go-test** - using `LocalTest`, protocols and services can be tested using to golang-framework
-* **[[Simulation|simulation]]** - when running tests with a bigger number of nodes (more than one hundred), a simulation can launch the required nodes on a simulation platform like Deterlab, servers with Mininet or any cloud-platform with an SSH-access
+* **[[simulation|Simulation]]** - when running tests with a bigger number of nodes (more than one hundred), a simulation can launch the required nodes on a simulation platform like Deterlab, servers with Mininet or any cloud-platform with an SSH-access
 * **integration testing** - a small bash-testing framework is available to write full integration tests for the applications to make sure that everything will work for the users
 
 The go-tests should be written for protocols, services and apps alike, while the simulation is only necessary if you want to measure the performance of your protocol. Integration testing is only used for apps.
