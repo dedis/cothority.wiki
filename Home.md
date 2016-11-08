@@ -5,7 +5,7 @@
 
 The project offers a framework for research, simulation and deployment of crypto-related protocols with an emphasis of decentralized, distributed protocols.
 
-Our documentation is split in three: 
+Our documentation is split in three parts: 
 
 * **Users**, when all you want is to use one of our services
 * **PhD**, for those of you who have an idea and want to implement it using Cothority
