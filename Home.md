@@ -27,14 +27,14 @@ Privacy preserving, decentralized, distributed, blockchain-related, and lots of 
 * [[SDAArchitecture]] gives you a broad overview of how the different parts work together
 * [[CothorityTemplate]] explains a very simple protocol/service/app that can be used as a template for further work
 * [[CoSiExample]] shows you how the ideas of a paper have been implemented
-* [[https://github.com/dedis/Coding|Coding]] technical aspects of programming in Cothority
+* [[Coding|https://github.com/dedis/Coding]] technical aspects of programming in Cothority
 
 ## Developer
 
 So you want it all, go down to the base of the code and make it faster / more secure / better understandable. Or perhaps you see a bug and want to fix it yourself. Here is a list of places that can help you:
 
 * [[GoDoc|https://godoc.org/github.com/dedis/cothority]] entry point to the go-documentation
-* [[https://github.com/dedis/Coding|Coding]] technical aspects of programming in Cothority
+* [[Coding|https://github.com/dedis/Coding]] technical aspects of programming in Cothority
 * [[Layers]] that are used in the framework
 * [[DirectoryScheme]] what is stored where
 * [[EntryIssues]] if you want to start with a small issue
