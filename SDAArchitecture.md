@@ -6,7 +6,7 @@ Outside applications can communicate with the SDA over the service-API which is 
 
 For more details, see
 
-* [[SDATerminology]]
+* [[Cothority-Framework-Description]] High level descriptions of the Cothority framework
 * [[Services]]
 * [[Protocols]]
 * [[Public conodes]]
