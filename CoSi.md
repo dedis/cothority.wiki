@@ -103,7 +103,7 @@ In order to sign messages collectively, you first need to define the set of
 cosigners that will participate.  To do this, you need to prepare a *group definition* 
 file which lists the cosigners to use with their public keys and Internet addresses.
 You may use [our default list of public CoSi
-servers](https://github.com/dedis/cothority/blob/master/app/dedis_servers.toml) if you wish, or define your own.
+servers](https://github.com/dedis/cothority/blob/master/app/dedis-servers.toml) if you wish, or define your own.
 
 CoSi will by default search for a file "group.toml" in the default configuration folders
 which are `$HOME/.config/cosi/` for Linux systems and `$HOME/Library/cosi/` for
@@ -115,7 +115,7 @@ command.  Here is an example that uses our default public CoSi server group to
 sign the README.md file at the top of the cosi source directory:
 
 ```bash
-cosi sign -g dedis_servers.toml README.md
+cosi sign -g dedis-servers.toml README.md
 ```
 
 When collective signing completes,
@@ -124,19 +124,19 @@ To write the signature written to a file,
 you may redirect output or use the the `-o` option:
 
 ```base
-cosi sign -g dedis_servers.toml -o README.sig README.md
+cosi sign -g dedis-servers.toml -o README.sig README.md
 ```
 
 To verify a collective signature, use the `cosi verify` command:
   
 ```bash
-cosi verify -g dedis_servers.toml -s README.sig README.md
+cosi verify -g dedis-servers.toml -s README.sig README.md
 ```
 
 Verification can also take the signature from standard input:
 
 ```bash
-cat README.sig | cosi verify -g dedis_servers.toml README.md
+cat README.sig | cosi verify -g dedis-servers.toml README.md
 ```
 
 In the current prototype, CoSi witness servers do not validate or check the 
@@ -157,7 +157,7 @@ If you run several CoSi servers,
 you can concatenate their individual `group.toml` outputs
 to define your own cosigning group.
 You may optionally use any or all of our experimental
-[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/app/dedis_servers.toml)
+[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/app/dedis-servers.toml)
 if you wish.
 Your resulting `group.toml' file should look something like this:
 
@@ -188,7 +188,7 @@ verify the availability and operation
 of the servers listed in a group definition file:
 
 ```bash
-cosi check -g dedis_servers.toml
+cosi check -g dedis-servers.toml
 ```
 
 This will first contact each server individually, then make a small cothority-
@@ -201,7 +201,7 @@ you will see a "Timeout on signing" or similar error message.
 
 As of 8th of December 2016, we have five cothorityd's available. You find the
 corresponding toml-file here:
-[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/app/dedis_servers.toml)
+[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/app/dedis-servers.toml)
 
 # Standalone Language-specific Verification/Signing Modules
 
