@@ -38,6 +38,17 @@ Use at your own risk!**
 
 # Versions
 
+## Master
+
+The master-branch is used for day-to-day development and will break your 
+code about once a week. If you are using this branch, be sure to do
+
+```
+go get -u -t ./...
+```
+
+from time to time, as all dedis-dependencies change quite often.
+
 For the moment we have two version: _v0_ and _master_.
 
 ## V0
@@ -51,17 +62,6 @@ If you write code that uses our library in the v0-version, be sure to reference 
 ```
 import "gopkg.in/dedis/cosi.v0"
 ```
-
-## Master
-
-The master-branch is used for day-to-day development and will break your 
-code about once a week. If you are using this branch, be sure to do
-
-```
-go get -u -t ./...
-```
-
-from time to time, as all dedis-dependencies change quite often.
 
 # Installation
 
