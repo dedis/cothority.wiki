@@ -65,30 +65,8 @@ from time to time, as all dedis-dependencies change quite often.
 
 # Installation
 
-You may install CoSi from either pre-built binaries
-or from [Go](https://golang.org/) source code,
-as described below.
-
-## Installing from Binaries
-
-For convenience we provide self-contained x86-64 binaries
-for Linux and Mac OS X.
-[Download the latest release](https://github.com/dedis/cosi/releases/latest),
-untar it, and move the appropriate binary for your platform
-into a directory that is in your `$PATH`.
-The 'cosi'-script choses the correct binary for you.
-If your `~/bin` is in the `$PATH`, you can do:
-
-```bash
-tar xf cosi-*tar.gz -C ~/bin
-```
-
-Now you can go on directly to *Command-line Interface*
-
-## Installing from Source
-
 To build and run CoSi from source code you will need to install
-[Go](https://golang.org/) version 1.5.2 or later.
+[Go](https://golang.org/) version 1.6.2 or later.
 See
 [the Go documentation](https://golang.org/doc/install)
 on how to install and configure Go,
@@ -97,32 +75,26 @@ and make sure that
 Then you can fetch, update, compile and install the cosi-binary using:
 
 ```bash
-go get -u github.com/dedis/cosi
+go get -u github.com/dedis/cothority/app/cosi
 ```
 
 The `cosi` binary will be installed in the directory indicated by `$GOBIN`.
 
 # Command-line Interface
 
-The `cosi` application provides both a client for signing messages,
-and a server implementing the cosigner or witness-server role
-in the CoSi protocol.
+The `cosi` application provides a client for signing messages,
+the server implementing the cosigner or witness-server role
+is called [[Cothorityd]].
 
 ## Chose the Right Directory for the Examples
 
 For the examples in the following sections, we suppose you're in a directory
 where you can find the following files: `README.md` and `dedis-group.toml`.
 
-If you compiled from source, please change the directory like so:
+Please change the directory like so:
 
 ```bash
-cd $GOPATH/src/github.com/dedis/cosi
-```
-
-If you used the binary distribution, please use
-
-```bash
-cd $( dirname $( which cosi ) )
+cd $GOPATH/src/github.com/dedis/cothority/app
 ```
 
 ## Collectively Signing Messages with the CoSi Client
@@ -131,7 +103,7 @@ In order to sign messages collectively, you first need to define the set of
 cosigners that will participate.  To do this, you need to prepare a *group definition* 
 file which lists the cosigners to use with their public keys and Internet addresses.
 You may use [our default list of public CoSi
-servers](https://github.com/dedis/cosi/blob/master/dedis_group.toml) if you wish, or define your own.
+servers](https://github.com/dedis/cothority/blob/master/app/dedis_group.toml) if you wish, or define your own.
 
 CoSi will by default search for a file "group.toml" in the default configuration folders
 which are `$HOME/.config/cosi/` for Linux systems and `$HOME/Library/cosi/` for
@@ -177,41 +149,7 @@ e.g., to validate a [collectively signed blockchain](http://arxiv.org/abs/1602.0
 
 ## Running Your Own CoSi Witness Server
 
-First you need to create a configuration file for the server including a 
-public/private key pair.
-You can create a default server configuration with a fresh 
-public/private key pair as follows:
-
-```bash
-cosi server setup
-```
-
-Follow the instructions on the screen. At the end, you should have two files:
-* One local server configuration file which is used by your cothority server,
-* One group definition file that you will share with other cothority members and
-  clients that wants to contact you.
-
-To run the server, simply type:
-```bash
-cosi server
-```
-
-### Custom Configuration Path
-
-The server will try to read the default configuration file; if you have put the
-file in a custom location, provide the path using:
-```bash
-cosi server -config path/file.toml
-```
-
-### Debugging Output
-
-You can also ask the server to print out some debugging messages by indicating
-a level. Using level 1 shows when a message gets signed:
-
-```bash
-cosi -d 1 server
-```
+If you want to run your own CoSi Witness Server, please refer to [[Cothorityd]]
 
 ## Creating a Collective Signing Group
 
@@ -219,7 +157,7 @@ If you run several CoSi servers,
 you can concatenate their individual `group.toml` outputs
 to define your own cosigning group.
 You may optionally use any or all of our experimental
-[default CoSi servers](https://github.com/dedis/cosi/blob/master/dedis_group.toml)
+[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/app/dedis_group.toml)
 if you wish.
 Your resulting `group.toml' file should look something like this:
 
@@ -261,35 +199,9 @@ you will see a "Timeout on signing" or similar error message.
 
 ### Publicly available DeDiS-CoSi-servers
 
-For the moment there are four publicly available signing-servers, without
-any guarantee that they'll be running. But you can try the following:
-
-```bash
-cat > servers.toml <<EOF
-
-[[servers]]
-  Addresses = ["78.46.227.60:2000"]
-  Public = "2juBRFikJLTgZLVp5UV4LBJ2GSQAm8PtBcNZ6ivYZnA="
-  Description = "Profeda CoSi server"
-
-[[servers]]
- Addresses = ["5.135.161.91:2000"]
- Public = "jJq4W8KaIFbDu4snOm1TrtrtG79sZK0VCgshkUohycA="
- Description = "Nikkolasg's server"
-
-[[servers]]
-  Addresses = ["185.26.156.40:61117"]
-  Public = "XEe5N57Ar3gd6uzvZR9ol2XopBlAQl6rKCbPefnWYdI="
-  Description = "Ismail's server"
-
-[[servers]]
-  Addresses = ["95.143.172.241:62306"]
-  Public = "ag5YGeVtw3m7bIGF57X+n1X3qrHxOnpbaWBpEBT4COc="
-  Description = "Daeinar's server"
-EOF
-```
-
-And use the created servers.toml for signing your messages and files.
+As of 8th of December 2016, we have five cothorityd's available. You find the
+corresponding toml-file here:
+[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/app/dedis_group.toml)
 
 # Standalone Language-specific Verification/Signing Modules
 
