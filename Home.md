@@ -15,6 +15,7 @@ Our documentation is split in three parts:
 
 So you want to use one of our services and you are interested in one of our projects:
 
+* [[Cothorityd]] - The main server being able to handle all service-requests
 * [[CoSi]] - Collective Signing, where you can submit a hash of a document and get a collective signature on it
 * [[Cisc]] - Cisc Identity Skipchain, a distributed key/value storage handled by a permissioned, personal blockchain with an SSH-plugin
 * [[Scmgr]] - Skipchain Manager, if you want to dive in further using Skipchains and create your own root- and config-Skipchains
