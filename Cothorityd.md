@@ -35,3 +35,13 @@ cothorityd check -g ~/.config/cothorityd/group.toml
 ## Using cothorityd
 
 Now you are ready to use cothorityd with any of the other servers. You can refer to [[CoSi]] to learn how you can collectively sign a document.
+
+## Updating
+
+To update, enter the following command:
+
+```bash
+go get -u github.com/dedis/cothority/app/cothorityd
+```
+
+Then you'll have to enter `screen -r cothorityd`, stop it, and launch it again. A bash-script is on its way ;)
