@@ -26,6 +26,7 @@ So you want to use one of our services and you are interested in one of our proj
 Privacy preserving, decentralized, distributed, blockchain-related, and lots of other buzzwords are covered with our Cothority-framework. Different projects are done using our framework in EPFL and other Universities. Here is some overview of what you can do and what not.
 
 * [[SDATutorial]] introduces the main principles of the SDA/Cothority
+* [[Create a new protocol]] is a step-by-step guide how to create a new protocol.
 * [[SDAArchitecture]] gives you a broad overview of how the different parts work together
 * [[CothorityTemplate]] explains a very simple protocol/service/app that can be used as a template for further work
 * [[CoSiExample]] shows you how the ideas of a paper have been implemented
