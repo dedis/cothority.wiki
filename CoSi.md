@@ -75,7 +75,7 @@ and make sure that
 Then you can fetch, update, compile and install the cosi-binary using:
 
 ```bash
-go get -u github.com/dedis/cothority/app/cosi
+go get -u github.com/dedis/cothority/cosi
 ```
 
 The `cosi` binary will be installed in the directory indicated by `$GOBIN`.
@@ -94,7 +94,7 @@ where you can find the following files: `README.md` and `dedis-servers.toml`.
 Please change the directory like so:
 
 ```bash
-cd $GOPATH/src/github.com/dedis/cothority/app
+cd $GOPATH/src/github.com/dedis/cothority
 ```
 
 ## Collectively Signing Messages with the CoSi Client
@@ -103,7 +103,7 @@ In order to sign messages collectively, you first need to define the set of
 cosigners that will participate.  To do this, you need to prepare a *group definition* 
 file which lists the cosigners to use with their public keys and Internet addresses.
 You may use [our default list of public CoSi
-servers](https://github.com/dedis/cothority/blob/master/app/dedis-servers.toml) if you wish, or define your own.
+servers](https://github.com/dedis/cothority/blob/master/dedis-servers.toml) if you wish, or define your own.
 
 CoSi will by default search for a file "group.toml" in the default configuration folders
 which are `$HOME/.config/cosi/` for Linux systems and `$HOME/Library/cosi/` for
@@ -157,7 +157,7 @@ If you run several CoSi servers,
 you can concatenate their individual `group.toml` outputs
 to define your own cosigning group.
 You may optionally use any or all of our experimental
-[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/app/dedis-servers.toml)
+[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/dedis-servers.toml)
 if you wish.
 Your resulting `group.toml' file should look something like this:
 
@@ -201,7 +201,7 @@ you will see a "Timeout on signing" or similar error message.
 
 As of 8th of December 2016, we have five cothorityd's available. You find the
 corresponding toml-file here:
-[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/app/dedis-servers.toml)
+[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/dedis-servers.toml)
 
 # Standalone Language-specific Verification/Signing Modules
 
