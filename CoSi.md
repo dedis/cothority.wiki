@@ -36,33 +36,6 @@ Do not use it yet for security-critical purposes.  If you use it,
 do so to supplement, rather than replace, existing signing mechanisms.
 Use at your own risk!**
 
-# Versions
-
-## Master
-
-The master-branch is used for day-to-day development and will break your 
-code about once a week. If you are using this branch, be sure to do
-
-```
-go get -u -t ./...
-```
-
-from time to time, as all dedis-dependencies change quite often.
-
-For the moment we have two version: _v0_ and _master_.
-
-## V0
-
-This is a stable version that depends on the v0-versions of the other dedis-packages. It will only receive bugfixes, but no changes that will make the code incompatible. You can find this version at:
-
-https://github.com/dedis/cosi/tree/v0
-
-If you write code that uses our library in the v0-version, be sure to reference it as
-
-```
-import "gopkg.in/dedis/cosi.v0"
-```
-
 # Installation
 
 To build and run CoSi from source code you will need to install
@@ -75,7 +48,7 @@ and make sure that
 Then you can fetch, update, compile and install the cosi-binary using:
 
 ```bash
-go get -u github.com/dedis/cothority/cosi
+go get -u github.com/cothority/conode/cosi
 ```
 
 The `cosi` binary will be installed in the directory indicated by `$GOBIN`.
@@ -89,12 +62,12 @@ is called [[Cothorityd]].
 ## Chose the Right Directory for the Examples
 
 For the examples in the following sections, we suppose you're in a directory
-where you can find the following files: `README.md` and `dedis-servers.toml`.
+where you can find the following files: `README.md` and `dedis-cothority.toml`.
 
 Please change the directory like so:
 
 ```bash
-cd $GOPATH/src/github.com/dedis/cothority
+cd $GOPATH/src/github.com/cothority/conode
 ```
 
 ## Collectively Signing Messages with the CoSi Client
@@ -103,7 +76,8 @@ In order to sign messages collectively, you first need to define the set of
 cosigners that will participate.  To do this, you need to prepare a *group definition* 
 file which lists the cosigners to use with their public keys and Internet addresses.
 You may use [our default list of public CoSi
-servers](https://github.com/dedis/cothority/blob/master/dedis-servers.toml) if you wish, or define your own.
+servers](https://github.com/cothority/conode/blob/master/dedis-cothority.toml) 
+if you wish, or define your own.
 
 CoSi will by default search for a file "group.toml" in the default configuration folders
 which are `$HOME/.config/cosi/` for Linux systems and `$HOME/Library/cosi/` for
@@ -115,7 +89,7 @@ command.  Here is an example that uses our default public CoSi server group to
 sign the README.md file at the top of the cosi source directory:
 
 ```bash
-cosi sign -g dedis-servers.toml README.md
+cosi sign -g dedis-cothority.toml README.md
 ```
 
 When collective signing completes,
@@ -124,19 +98,19 @@ To write the signature written to a file,
 you may redirect output or use the the `-o` option:
 
 ```base
-cosi sign -g dedis-servers.toml -o README.sig README.md
+cosi sign -g dedis-cothority.toml -o README.sig README.md
 ```
 
 To verify a collective signature, use the `cosi verify` command:
   
 ```bash
-cosi verify -g dedis-servers.toml -s README.sig README.md
+cosi verify -g dedis-cothority.toml -s README.sig README.md
 ```
 
 Verification can also take the signature from standard input:
 
 ```bash
-cat README.sig | cosi verify -g dedis-servers.toml README.md
+cat README.sig | cosi verify -g dedis-cothority.toml README.md
 ```
 
 In the current prototype, CoSi witness servers do not validate or check the 
@@ -147,17 +121,17 @@ by which the servers can apply application-specific checks to messages
 before signing off on them,
 e.g., to validate a [collectively signed blockchain](http://arxiv.org/abs/1602.06997).
 
-## Running Your Own CoSi Witness Server
+## Running Your Own CoSi Witness Server - DEPRECATED
 
-If you want to run your own CoSi Witness Server, please refer to [[Cothorityd]]
+If you want to run your own CoSi Witness Server, please refer to [[Conode]].
 
 ## Creating a Collective Signing Group
 
-If you run several CoSi servers,
+If you run several Conodes,
 you can concatenate their individual `group.toml` outputs
 to define your own cosigning group.
 You may optionally use any or all of our experimental
-[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/dedis-servers.toml)
+[default Cothorityd servers](https://github.com/cothority/conode/blob/master/dedis-cothority.toml)
 if you wish.
 Your resulting `group.toml' file should look something like this:
 
@@ -188,7 +162,7 @@ verify the availability and operation
 of the servers listed in a group definition file:
 
 ```bash
-cosi check -g dedis-servers.toml
+cosi check -g dedis-cothority.toml
 ```
 
 This will first contact each server individually, then make a small cothority-
@@ -201,7 +175,7 @@ you will see a "Timeout on signing" or similar error message.
 
 As of 8th of December 2016, we have five cothorityd's available. You find the
 corresponding toml-file here:
-[default Cothorityd servers](https://github.com/dedis/cothority/blob/master/dedis-servers.toml)
+[default Cothorityd servers](https://github.com/cothority/conode/blob/master/dedis-cothority.toml)
 
 # Standalone Language-specific Verification/Signing Modules
 

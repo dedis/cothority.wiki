@@ -1,108 +1,94 @@
-# Cothority-ONet
+# Conode
 
-* **Cothority** - Collective Authority
-* **ONet** - Overlay network
+A conode is a node of a collective authority (cothority) and participates
+in protocols that do collective signing, blockchains, password hashing and
+many more things. 
 
-The ONet library offers a framework for research, simulation and deployment 
-of crypto-related protocols with an emphasis of decentralized, distributed protocols.
+You can run your own conode, and/or use the applications provided in this
+repository. Either way, be sure to contact us and tell us about your
+experience.
 
-Our documentation is split in three parts: 
+## Applications
 
-* **Users**, when all you want is to use one of our services - read further down.
-* **PhD**, for those of you who have an idea and want to implement it using Onet, you can go to 
-[Cothority_Template](https://github.com/dedis/cothority_template/wiki)
-* **Developer**, hard-core hackers that want to make our code even better and faster. You can go to [Onet](https://github.com/dedis/onet/wiki)
+These apps are available right now in our repo. They use protocols and services 
+and offer the user-interface to launch protocols.
 
-## Users
-
-### Apps
-
-So you want to use one of our services and you are interested in one of our projects:
-
-* [[Cothority]] - The main server being able to handle all service-requests
-* [[CoSi]] - Collective Signing, where you can submit a hash of a document and get a collective signature on it
-* [[Cisc]] - Cisc Identity Skipchain, a distributed key/value storage handled by a permissioned, personal blockchain with an SSH-plugin
-
-### Services
-
-Some of the services don't have yet an application, but can be used in apps:
-
-* [[ServiceTimestamper]]
-
-### Protocols
-
-This is a list of available protocols in the cothority-repo:
-
-* BFTCoSi - Byzantine Fault Tolerant Collective Signing - implements PBFT by
-  having first a commit-round, followed by a signing-round
-* ByzCoin - inspired by Bitcoin-NG. Uses BFTCoSi to add microblocks
-* [[CoSi]] - Collective Signing. Creates an aggregate Schnorr signature in a
-tree over 1'000s of nodes
-* Guard - 
-
-## Development
-
-If you want to help with development, you can start picking one of the
-entry-level issues at https://github.com/dedis/cothority/issues/524
-
-## Apps
-
-So you want to use one of our services and you are interested in one of our projects:
-
-* [Cothority](https://github.com/dedis/cothority/wiki/Cothority) - The main server being able to handle all service-requests
-* [CoSi](https://github.com/dedis/cothority/wiki/CoSi) - Collective Signing, where you can submit a hash of a document and get a collective signature on it
-* [Cisc](https://github.com/dedis/cothority/wiki/Cisc) - Cisc Identity Skipchain, a distributed key/value storage handled by a permissioned, personal blockchain with an SSH-plugin
+* [[Conode]] - The server running all protocols and services
+* [[CoSi]] - Collective Signing, where you can submit a hash of a document and 
+get a collective signature on it
+* [[Cisc]] - Cisc Identity Skipchain, a distributed key/value storage handled by 
+a permissioned, personal blockchain with an SSH-plugin
+* [[Proof of Personhood|PoP]] - Create a PoP-Party and get a token for everybody,
+proving that they are a human being 
+* [[Guard]] - Use distributed servers to hash passwords so that even if the
+database gets hacked, nobody can brute-force the passwords
+* [[Status]] - Returns the status of a conode
 
 ## Services
 
-All apps communicate with services that are in a cothority. Here is a list of
-available services, some don't have a corresponding app:
+Most of the apps rely on a service. You can find more information in the `api.go`
+of those services:
 
-* [ServiceTimestamper](https://github.com/dedis/cothority/wiki/ServiceTimestamper)
+* [[Service_CoSi]] - Collective Signing, where you can submit a hash of a document and 
+get a collective signature on it
+* [[Service_Guard]] - framework to allow distributed encryption and decryption
+of passwords without a useless central database, if hacked
+* [[Service_Identity]] - Cisc Identity Skipchain, a distributed key/value storage handled by 
+a permissioned, personal blockchain with an SSH-plugin
+* [[Service_SkipChain]] - a permissioned blockchain for storing arbitrary data
+if a consensus of a group of nodes is found
+* [[Service_Status]] - returns the status of a conode
 
 ## Protocols
 
-This is a short overview of the available protocols in the cothority-repository,
-for some of them we don't have a service yet.
+This is a list of available protocols in the conode-repo:
 
-* [](https://github.com/dedis/cothority/wiki/)
-* [](https://github.com/dedis/cothority/wiki/)
-* [](https://github.com/dedis/cothority/wiki/)
-* [](https://github.com/dedis/cothority/wiki/)
-* [](https://github.com/dedis/cothority/wiki/)
+* [[Protocol_CoSi]] - Collective Signing. Creates an aggregate Schnorr signature in a
+ tree over 1'000s of nodes
+* [[Protocol_Example]] - example-protocols demonstrating the use of handlers and
+ channels when writing protocols
+* [[Protocol_ByzCoin]] - inspired by Bitcoin-NG. Uses BFTCoSi to add microblocks
+* [[Protocol_RandHound]] - generate verifiable random numbers
+* BFTCoSi - Byzantine Fault Tolerant Collective Signing - implements PBFT by
+  having first a commit-round, followed by a signing-round
+* JVSS - Joint Verifiable Secret Sharing - distribute a secret
+between different nodes, then sign and verify signatures in a distributed way
+* Messaging - used by other services or protocols when messages
+need to be sent to other nodes
+* Ntree - naive tree signing schemes to compare with CoSi
 
-### Byzcoin 
+## Simulations
 
-XXX Need references.
-ByzCoin implements the ByzCoin protocols which consists of two CoSi Protocols:
-* One Prepare phase where the block is dispatched and signed amongst the tree.
-* One Commit phase where the previous signature is seen by all the participants
-  and they make a final one out of it.
-This implicitly implements a Byzantine Fault Tolerant protocol.
+In some of the directories you can find simulations that are used to verify the
+correctness of the protocols when run across 100s or 1000s of nodes. To run the
+simulations, see [[Simulation]].
 
-### PBFT
+# Documentation
 
-PBFT is the Practical Fault Tolerant algorithm described
-in http://pmg.csail.mit.edu/papers/osdi99.pdf .
-It's a very simple implementation just to compare the performance relative to
-ByzCoin.
+Be sure also to check out the following documentation of the other parts of
+the project:
 
-### Ntree
+- To start a new project by developing and integrating a new protocol, have a look at
+	the [Cothority Template](https://github.com/cothority/template/wiki)
+- To participate as a core-developer, go to 
+	[Cothority Network Library](https://github.com/cothority/conet/wiki)
 
-Ntree is like ByzCoin but with independant signatures. There is no Collective
-Signature (CoSi) done. It has been made to compare the perform relative to
-ByzCoin.
+# License
 
-## More documentation
+All repositories in https://github.com/cothority are double-licensed under a 
+GNU/AGPL 3.0 and a commercial license. If you want to have more information, 
+contact us at bryan.ford@epfl.ch or linus.gassser@epfl.ch.
 
-Our documentation is split in three parts: 
+## Contributing
 
-* **Users**, when all you want is to use one of our services - read further down. [Cothority](https://github.com/dedis/cothority/wiki)
-* **PhD**, for those of you who have an idea and want to implement it using Onet, you can go to 
-[Cothority_Template](https://github.com/dedis/cothority_template/wiki)
-* **Developer**, hard-core hackers that want to make our code even better and faster. You can go to [Onet](https://github.com/dedis/onet/wiki)
+If you want to contribute to Cothority-ONet, please have a look at 
+[CONTRIBUTION](https://github.com/cothority/conode/blobl/master/CONTRIBUTION) for
+licensing details. Once you are OK with those, you can have a look at our
+coding-guidelines in
+[Coding](https://github.com/dedis/Coding). In short, we use the github-issues
+to communicate and pull-requests to do code-review. Travis makes sure that
+everything goes smoothly. And we'd like to have good code-coverage.
 
-## Development
+# Contact
 
-If you want to help with development, you can start picking one of the
-entry-level issues at https://github.com/dedis/cothority/issues/524
+You can contact us at https://groups.google.com/forum/#!forum/cothority
