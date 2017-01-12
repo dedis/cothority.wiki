@@ -1,28 +1,22 @@
-# Conode
+# Cothority
 
-A conode is a node of a collective authority (cothority) and participates
-in protocols that do collective signing, blockchains, password hashing and
-many more things. 
+A *collective authority (cothority)* is a set of servers, called *conodes*, that collectively execute decentralized protocols, e.g., for collective signing, threshold signing, Byzantine agreement, or generation of public-randomness. The software in this repository allows you to access the services of a cothority through different client applications and/or run your own cothority server.
 
-You can run your own conode, and/or use the applications provided in this
-repository. Either way, be sure to contact us and tell us about your
-experience.
+If you have questions or remarks on the cothority project, feel free to reach out to us through our [mailing list](https://groups.google.com/forum/#!forum/cothority) or by [email](mailto:contact@dedis.epfl.ch).
+
+## Conode
+
+The [[conode]] is a server application from which collective authorities are built that in turn run decentralized protocols and provide services to clients.
 
 ## Applications
 
-These apps are available right now in our repo. They use protocols and services 
-and offer the user-interface to launch protocols.
+The following client applications are available: 
 
-* [[Conode]] - The server running all protocols and services
-* [[CoSi]] - Collective Signing, where you can submit a hash of a document and 
-get a collective signature on it
-* [[Cisc]] - Cisc Identity Skipchain, a distributed key/value storage handled by 
-a permissioned, personal blockchain with an SSH-plugin
-* [[Proof of Personhood|PoP]] - Create a PoP-Party and get a token for everybody,
-proving that they are a human being 
-* [[Guard]] - Use distributed servers to hash passwords so that even if the
-database gets hacked, nobody can brute-force the passwords
-* [[Status]] - Returns the status of a conode
+* [[CoSi]] - Request and verify collective signatures 
+* [[Cisc]] - Manage *Cisc identity skipchains*, permissioned blockchain-based key/value storages for organizing idenities (e.g., SSH-keys)
+* [[PoP]] - Create proof-of-personhood tokens
+* [[Guard]] - Store passwords using threshold cryptography
+* [[Status]] - Query conode status
 
 ## Services
 
