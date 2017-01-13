@@ -1,5 +1,5 @@
 
-CoSi is a protocol that allows a decentralized (potentially large) group of independent servers to collectively issue aggregate Schnorr signatures. These collective signatures (*co-signatures*) convey the same information as a list of conventional signatures but are much more compact and efficient to verify against the aggregate public key of the server group. In practice, a co-signature is not much bigger than a individual Schnorr signature. For further background and technical details see the [research paper](http://arxiv.org/pdf/1503.08768.pdf)).
+CoSi is a protocol that enables a decentralized (potentially large) group of independent servers to efficiently issue aggregate Schnorr signatures. These collective signatures (*co-signatures*) convey the same information as a list of conventional signatures but are much more compact and efficient to verify against the aggregate public key of the server group. In practice, a co-signature is not much bigger than an individual Schnorr signature. For further background and technical details, please refer to the [research paper](http://arxiv.org/pdf/1503.08768.pdf)).
 
 ## Getting Started
 
