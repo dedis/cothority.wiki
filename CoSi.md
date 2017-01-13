@@ -1,5 +1,5 @@
 
-This package provides functionality to request and verify collective signatures as well as run a standalone server for collective signing.
+CoSi is a protocol that allows a decentralized (potentially large) group of independent servers to collectively issue aggregate Schnorr signatures. These collective signatures (*co-signatures*) convey the same information as a list of conventional signatures but are much more compact and efficient to verify against the aggregate public key of the server group. In practice, a co-signature is not much bigger than a individual Schnorr signature. For further background and technical details see the [research paper](http://arxiv.org/pdf/1503.08768.pdf)).
 
 ## Getting Started
 
@@ -150,27 +150,7 @@ Description = "My Test group"
 If you run multiple servers on the same machine for experimentation, they must be assigned to different ports, e.g., 2000 and 2001 as in the example above. Alternatively, you can use some or all of the [DEDIS cothority servers](https://github.com/dedis/cothority/blob/master/dedis-cothority.toml).
 
 
-# Standalone Language-specific Verification/Signing Modules
-
-The CoSi client and server software implemented in this repository is intended
-to provide a scalable, robust distributed protocol for generating collective
-signatures - but you do not always need a full distributed protocol to work
-with CoSi signatures.  In particular, applications that wish to accept and
-rely on CoSi signatures as part of some other protocol - e.g., a software
-update daemon or certificate checking library - will typically need only a
-small signature verification module, preferably written in (or with bindings
-for) the language the relying application is written in.
-
-Following is a list of pointers to standalone language-specific CoSi signature
-verification modules available for use in applications this way, typically
-implemented as an extension of an existing ed25519 implementation for that
-language.  Pointers to more such standalone modules will be added for other
-languages as we or others create them.  Some of these standalone modules also
-include (limited) CoSi signature creation support.  We hope that eventually
-some or all of these CoSi signature handling extensions will be merged back
-into the base crypto libraries they were derived from.  Note that the
-repositories below are experimental, likely to change, and may disappear
-if/when they get successfully upstreamed.
+## Other Standalone CoSi Clients
 
 * C language, signature verification only: in [temporary fork of libsodium](https://github.com/bford/libsodium).
 See the new `crypto_sign_ed25519_verify_cosi` function in the
@@ -183,4 +163,4 @@ Run `make check` as usual for libsodium to run all tests including these.
 See the new [ed25519/cosi] package, with
 [extensive godoc API documentation here](https://godoc.org/github.com/bford/golang-x-crypto/ed25519/cosi).
 Run `go test` to run the standard test suite, and `go test -bench=.` to run a
-suite of performance benchmarks for this package.
+suite of performance benchmarks.
