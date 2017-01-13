@@ -1,139 +1,138 @@
 # CoSi
 
-This repository implements the CoSi protocol for scalable collective signing.
-CoSi enables authorities to have their statements collectively signed,
-or *co-signed*, by a scalable group of independent parties or *witnesses*.
-The signatures that CoSi produces convey the same information
-as a list of conventional signatures from all participants,
-but CoSi signatures are far more compact and efficient for clients to verify.
-In practice, a CoSi collective signature is close to the same size as &mdash;
-and comparable in verification costs to &mdash;
-a *single* individual signature.
+This package provides functionality to request and verify collective signatures as well as run a standalone server for collective signing.
 
-CoSi is intended to facilitate increased transparency and security-hardening
-for critical Internet authorities such as certificate authorities,
-[time services](http://www.nist.gov/pml/div688/grp40/its.cfm),
-naming authorities such as [DNSSEC](http://www.dnssec.net),
-software distribution and update services,
-directory services used by tools such as [Tor](https://www.torproject.org),
-and next-generation cryptocurrencies.
-For further background and technical details see this research paper:
-* [Keeping Authorities "Honest or Bust" with Decentralized Witness Cosigning](http://dedis.cs.yale.edu/dissent/papers/witness-abs), 
-[IEEE Security & Privacy 2016](http://www.ieee-security.org/TC/SP2016/).
+## Getting Started
 
-For questions and discussions please join the
-[mailing list](https://groups.google.com/forum/#!forum/cothority).
+To use the code of this package you need to:
 
-Other related papers:
-* [Certificate Cothority - Towards Trustworthy Collective CAs](https://petsymposium.org/2015/papers/syta-cc-hotpets2015.pdf), 
-[HotPETS 2015](https://petsymposium.org/2015/hotpets.php)
-* [Enhancing Bitcoin Security and Performance with Strong Consistency via Collective Signing](http://arxiv.org/abs/1602.06997), 
-[USENIX Security 2016](https://www.usenix.org/conference/usenixsecurity16) (to appear)
- 
+-  Install [Golang](https://golang.org/doc/install)
+-  Configure your system's [`$GOPATH`](https://golang.org/doc/code.html#GOPATH) variable
 
-**Warning: This software is experimental and still under development.
-Do not use it yet for security-critical purposes.  If you use it,
-do so to supplement, rather than replace, existing signing mechanisms.
-Use at your own risk!**
+To build and install the CoSi application, execute:
 
-# Installation
-
-To build and run CoSi from source code you will need to install
-[Go](https://golang.org/) version 1.6.2 or later.
-See
-[the Go documentation](https://golang.org/doc/install)
-on how to install and configure Go,
-and make sure that
-[`$GOPATH` and `$GOBIN` are set](https://golang.org/doc/code.html#GOPATH).
-Then you can fetch, update, compile and install the cosi-binary using:
-
-```bash
-go get -u github.com/cothority/conode/cosi
+```
+go get -u github.com/dedis/cothority/cosi
 ```
 
-The `cosi` binary will be installed in the directory indicated by `$GOBIN`.
+## Functionality Overview
 
-# Command-line Interface
+```
+cosi help
+NAME:
+   CoSi App - Collectively sign or verify a file; run a server for collective signing
 
-The `cosi` application provides a client for signing messages,
-the server implementing the cosigner or witness-server role
-is called [[Cothorityd]].
+USAGE:
+   cosi [global options] command [command options] [arguments...]
 
-## Chose the Right Directory for the Examples
+VERSION:
+   0.10
 
-For the examples in the following sections, we suppose you're in a directory
-where you can find the following files: `README.md` and `dedis-cothority.toml`.
+COMMANDS:
+     sign, s    Requests a collectively signature for a 'file'; signature is written to STDOUT by default
+     verify, v  Verifies a collective signature of a 'file'; signature is read from STDIN by default
+     check, c   Checks if the servers in the group definition are up and running
+     server     Starts a CoSi server
+     help, h    Shows a list of commands or help for one command
 
-Please change the directory like so:
-
-```bash
-cd $GOPATH/src/github.com/cothority/conode
+GLOBAL OPTIONS:
+   --debug value, -d value  debug-level: 1 for terse, 5 for maximal (default: 0)
+   --help, -h               show help
+   --version, -v            print the version
 ```
 
-## Collectively Signing Messages with the CoSi Client
+## Using the CoSi Client
 
-In order to sign messages collectively, you first need to define the set of
-cosigners that will participate.  To do this, you need to prepare a *group definition* 
-file which lists the cosigners to use with their public keys and Internet addresses.
-You may use [our default list of public CoSi
-servers](https://github.com/cothority/conode/blob/master/dedis-cothority.toml) 
-if you wish, or define your own.
+### Configuration
 
-CoSi will by default search for a file "group.toml" in the default configuration folders
-which are `$HOME/.config/cosi/` for Linux systems and `$HOME/Library/cosi/` for
-mac systems. If CoSi did not find anything, the default mechanism is to search in the current
-directory.
+To tell the CoSi client which existing cothority (public key) it should use for signing requests (signature verification), you need to specify a configuration file. For example, you could use the [DEDIS cothority configuration file](../dedis-cothority.toml) which is included in this repository. To have a shortcut for later on, set:
 
-Once you have a valid group definition, you can sign a file using the `cosi sign’
-command.  Here is an example that uses our default public CoSi server group to
-sign the README.md file at the top of the cosi source directory:
-
-```bash
-cosi sign -g dedis-cothority.toml README.md
+```
+export COTHORITY=$GOPATH/src/github.com/dedis/cothority/dedis-cothority.toml 
 ```
 
-When collective signing completes,
-the resulting signature will be written to standard output by default.
-To write the signature written to a file,
-you may redirect output or use the the `-o` option:
+### Usage
 
-```base
-cosi sign -g dedis-cothority.toml -o README.sig README.md
+To request a collective (Schnorr) signature `file.sig` on a `file` from the DEDIS cothority, use:
+
+```
+cosi sign -g $COTHORITY file >> file.sig
 ```
 
-To verify a collective signature, use the `cosi verify` command:
-  
-```bash
-cosi verify -g dedis-cothority.toml -s README.sig README.md
+Alternatively, do:
+
+```
+cosi sign -g $COTHORITY -o file.sig file
 ```
 
-Verification can also take the signature from standard input:
+To verify a collective (Schnorr) signature `file.sig` of the `file`, use:
 
-```bash
-cat README.sig | cosi verify -g dedis-cothority.toml README.md
+```
+cat file.sig | cosi verify -g $COTHORITY file
 ```
 
-In the current prototype, CoSi witness servers do not validate or check the 
-messages you propose in any way; they merely serve to provide transparency
-by publicly attesting the fact that they have observed and cosigned the message.
-A future CoSi release will add support for message validation plugins,
-by which the servers can apply application-specific checks to messages
-before signing off on them,
-e.g., to validate a [collectively signed blockchain](http://arxiv.org/abs/1602.06997).
+Alternatively, do:
 
-## Running Your Own CoSi Witness Server - DEPRECATED
+```
+cosi verify -g $COTHORITY -s file.sig file
+```
 
-If you want to run your own CoSi Witness Server, please refer to [[Conode]].
+To check the status of a collective signing group, use:
+
+```
+cosi check -g $COTHORITY
+```
+
+This will first contact each server individually and then check a few random collective signing group constellations. If there are connectivity problems, due to firewalls or bad connections, for example, you will see a "Timeout on signing" or similar error message.
+
+
+
+## Using the Cosi Server
+
+### Configuration
+
+To configure your CoSi server you need to *open two consecutive ports* (e.g., 6879 and 6880) on your machine, then execute
+
+```
+cosi server setup
+```
+
+and follow the instructions of the dialog. After a successful setup there should be two configuration files:
+
+- The *public configuration file* of your CoSi server is located at `$HOME/.config/cosi/public.toml`. Adapt the `description` variable to your liking and send the file to other cothority operators to request access to the cothority. 
+- The *private configuration file* of your CoSi server is located at `$HOME/.config/cosi/private.toml`.
+
+**Warning:** Never (!!!) share the file `private.toml` with anybody, as it contains the private key of your CoSi server.
+
+**Note:** 
+
+- The [public configuration file](../dedis-cothority.toml) of the DEDIS cothority provides an example of how such a file with multiple conodes usually looks like.
+- On macOS the configuration files are located at `$HOME/Library/cosi/{public,private}.toml`.
+
+### Usage
+
+To start your CoSi server with the default (private) configuration file, located at `$HOME/.config/cosi/private.toml`, execute:
+
+```
+cosi server
+```
+
+To increase the verbosity of your CoSi server, start it with:
+
+```
+cosi server -d 3
+```
+
+To use a configuration file at a custom location, start your CoSi server via:
+
+```
+cosi server -config path/to/private.toml
+```
+
 
 ## Creating a Collective Signing Group
 
-If you run several Conodes,
-you can concatenate their individual `group.toml` outputs
-to define your own cosigning group.
-You may optionally use any or all of our experimental
-[default Cothorityd servers](https://github.com/cothority/conode/blob/master/dedis-cothority.toml)
-if you wish.
-Your resulting `group.toml' file should look something like this:
+If you want to setup your own collective signing group, you can concatenate individual public configuration files into one big `public.toml`. The result should look similar to this:
 
 ```
 Description = "My Test group"
@@ -149,33 +148,8 @@ Description = "My Test group"
   Description = "Local Server 2"
 ```
 
-Your specific list will be different, of course,
-especially in the specific IP addresses and public keys.
-If you run multiple servers on the same machine for experimentation,
-they must of course be assigned different ports,
-e.g., 2000 and 2001 in the example above.
- 
-## Checking the Status of a Cosigning Group
+If you run multiple servers on the same machine for experimentation, they must be assigned to different ports, e.g., 2000 and 2001 as in the example above. Alternatively, you can use some or all of the [DEDIS cothority servers](https://github.com/dedis/cothority/blob/master/dedis-cothority.toml).
 
-You may use the `cosi check` command to
-verify the availability and operation
-of the servers listed in a group definition file:
-
-```bash
-cosi check -g dedis-cothority.toml
-```
-
-This will first contact each server individually, then make a small cothority-
-group of all possible pairs of servers.
-If there are connectivity problems,
-due to firewalls or bad connections for example,
-you will see a "Timeout on signing" or similar error message.
-
-### Publicly available DeDiS-CoSi-servers
-
-As of 8th of December 2016, we have five cothorityd's available. You find the
-corresponding toml-file here:
-[default Cothorityd servers](https://github.com/cothority/conode/blob/master/dedis-cothority.toml)
 
 # Standalone Language-specific Verification/Signing Modules
 
