@@ -91,7 +91,7 @@ This will first contact each server individually and then check a few random col
 ### Configuration
 
 To configure your CoSi server you need to *open two consecutive ports* (e.g., 6879 and 6880) on your machine.
-One port is used to communicate with other conodes, and the second one is used by client applications interacting with conodes over websockets. Then execute
+One port is used for inter-conode communication and the other for handling requests from client applications. Then execute
 
 ```
 cosi server setup
