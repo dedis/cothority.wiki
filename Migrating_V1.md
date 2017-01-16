@@ -1,0 +1,85 @@
+# Migration to V1
+
+If you are about to migrate to V1, here is a summary of things to take care of:
+- moving of libraries
+- depend on V1
+- renaming of methods
+- new method-signatures
+- simulation
+
+Of course you do all this in a new branch, so if something goes wrong, you can
+easily go back!
+
+## Moving of libraries
+
+Some libraries have moved to a new place. Run these commands in the base-directory
+of your project to link to the new libraries:
+
+```bash
+find . -name "*go" | xargs perl -pi -e :github.com/dedis/cothority/sda:github.com/dedis/onet:
+find . -name "*go" | xargs perl -pi -e :github.com/dedis/cothority/network:github.com/dedis/onet/network:
+find . -name "*go" | xargs perl -pi -e :github.com/dedis/cothority/log:github.com/dedis/onet/log:
+find . -name "*go" | xargs perl -pi -e :github.com/dedis/cothority/protocols/manage:github.com/dedis/cothority/manage:
+```
+
+In general, protocols, services, and apps moved from `dedis/cothority/(protocols|services|app)/*`
+directly in the root-directory of `dedis/cothority`
+
+## Depend on V1
+
+If you want your project to depend on V1, here is how to proceed. Please run
+this command only _after_ you did the move to the new libraries.
+
+```bash
+find . -name "*go" | xargs perl -pi -e :github.com/dedis/onet:gopkg.in/dedis/onet.v1:
+```
+
+## Renaming of methods
+
+This is a list of new names for methods that you can do with a simple
+
+```bash
+find . -name "*go" | xargs perl -pi -e :sda\.:onet.:g
+find . -name "*go" | xargs perl -pi -e :network\.Body:network.Message:g
+find . -name "*go" | xargs perl -pi -e :UnmarshalRegistered:Unmarshal:g
+find . -name "*go" | xargs perl -pi -e :MarshalRegisteredType:Marshal:g
+find . -name "*go" | xargs perl -pi -e :RegisterMessage:RegisterHandler:g
+find . -name "*go" | xargs perl -pi -e :RegisterPacketType:RegisterMessage:g
+```
+
+Take care of the correct order, as `RegisterMessage` exists once in the old
+`ServiceProcessor`, and once in the new `network`-library.
+
+## New method-signatures
+
+These methods and interfaces changed, please adjust manually:
+
+* Old: `msgT, msgVal, err := UnmarshalRegisteredType(buffer, constructor)`
+* New: `msgT, msgPointer, err := Unmarshal(buffer)`
+
+So take care and rewrite your methods to use the `msgPointer` and not a `msgValue`.
+
+* Old: `NewServiceFunc func(c *Context, path string) Service`
+* New: `NewServiceFunc func(c *Context) Service`
+
+There is no path passed to the `NewServiceFunc` anymore. But you can use
+`context.Load` and `context.Save` instead.
+
+* Old: `func(si *network.ServerIdentity, msg interface{})(ret interface{}, err error)`
+* New: `func(msg interface{})(ret interface{}, err ClientError)`
+
+The function given to `context.RegisterHandler` doesn't get the caller's `si`
+anymore, as this was mostly an anonymous random client. The return-value is not
+an `error` anymore, but a `ClientError` that can also return a numerical error-
+code that can be tested in the caller.
+
+* Old: `reply, err := c.Send(dst, msg)`
+* New: `cerr := c.SendProtobuf(dst, msg, *reply)`
+
+Instead of getting the message as a return from the `Send`-method, you can now
+give a pointer to a struct to the `SendProtobuf`-method. If `*reply` is `nil`,
+then the result of the call to `dst` will be discarded.
+
+### Propagation-function
+
+The propagation-function `manage.`

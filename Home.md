@@ -66,6 +66,12 @@ the project:
 	the [Cothority Template](https://github.com/cothority/template/wiki)
 - To participate as a core-developer, go to 
 	[Cothority Network Library](https://github.com/cothority/conet/wiki)
+	
+## Versioning
+
+The actual version of the Cothority and the ONet are V1.0. The master-branches
+of both repositories should be regarded as unstable and in flux. If you have
+an old project from pre-V1.0, you can find information about [[Migrating_V1]].
 
 # License
 
