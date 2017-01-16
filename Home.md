@@ -71,7 +71,7 @@ the project:
 
 The actual version of the Cothority and the ONet are V1.0. The master-branches
 of both repositories should be regarded as unstable and in flux. If you have
-an old project from pre-V1.0, you can find information about [[Migrating_V1]].
+an old project from pre-V1.0, you can find information about [[Migration to V1]].
 
 # License
 
