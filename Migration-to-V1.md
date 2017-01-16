@@ -1,5 +1,3 @@
-# Migration to V1
-
 If you are about to migrate to V1, here is a summary of things to take care of:
 - moving of libraries
 - depend on V1
