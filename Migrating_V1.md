@@ -16,10 +16,12 @@ Some libraries have moved to a new place. Run these commands in the base-directo
 of your project to link to the new libraries:
 
 ```bash
-find . -name "*go" | xargs perl -pi -e :github.com/dedis/cothority/sda:github.com/dedis/onet:
-find . -name "*go" | xargs perl -pi -e :github.com/dedis/cothority/network:github.com/dedis/onet/network:
-find . -name "*go" | xargs perl -pi -e :github.com/dedis/cothority/log:github.com/dedis/onet/log:
-find . -name "*go" | xargs perl -pi -e :github.com/dedis/cothority/protocols/manage:github.com/dedis/cothority/manage:
+for path in :github.com/dedis/cothority/sda:github.com/dedis/onet: \
+	:github.com/dedis/cothority/network:github.com/dedis/onet/network: \
+	:github.com/dedis/cothority/log:github.com/dedis/onet/log: \
+	:github.com/dedis/cothority/protocols/manage:github.com/dedis/cothority/manage:; do
+		find . -name "*go" | xargs perl -pi -e $path
+done
 ```
 
 In general, protocols, services, and apps moved from `dedis/cothority/(protocols|services|app)/*`
@@ -39,12 +41,11 @@ find . -name "*go" | xargs perl -pi -e :github.com/dedis/onet:gopkg.in/dedis/one
 This is a list of new names for methods that you can do with a simple
 
 ```bash
-find . -name "*go" | xargs perl -pi -e :sda\.:onet.:g
-find . -name "*go" | xargs perl -pi -e :network\.Body:network.Message:g
-find . -name "*go" | xargs perl -pi -e :UnmarshalRegistered:Unmarshal:g
-find . -name "*go" | xargs perl -pi -e :MarshalRegisteredType:Marshal:g
-find . -name "*go" | xargs perl -pi -e :RegisterMessage:RegisterHandler:g
-find . -name "*go" | xargs perl -pi -e :RegisterPacketType:RegisterMessage:g
+for oldnew in sda\.:onet. network\.Body:network.Message \ 
+	UnmarshalRegistered:Unmarshal MarshalRegisteredType:Marshal \
+	RegisterMessage:RegisterHandler RegisterPacketType:RegisterMessage; do
+	find . -name "*go" | xargs perl -pi -e :*oldnew:g
+done
 ```
 
 Take care of the correct order, as `RegisterMessage` exists once in the old
@@ -80,6 +81,30 @@ Instead of getting the message as a return from the `Send`-method, you can now
 give a pointer to a struct to the `SendProtobuf`-method. If `*reply` is `nil`,
 then the result of the call to `dst` will be discarded.
 
+* Old: `CreateProtocol(SDA|Service)`
+* New: `CreateProtocol`
+
+There is no distinction anymore between `CreateProtocolSDA` and `CreateProtocolService`.
+
+* Old: `Service.NewProtocol` was needed
+* New: if `Service.NewProtocol` returns `nil, nil`, ONet handles creation of the
+protocol. This is the default behaviour in `ServiceProcessor`
+
 ### Propagation-function
 
-The propagation-function `manage.`
+The propagation-function `manage.Propagation` changed the way it's used. Now you
+can define a propagation-function like so:
+
+```go
+func propagationCaller(network.Message){
+	// Do something with the message
+}
+
+// Later
+	propagate, err :=
+		messaging.NewPropagationFunc(c, "ProtocolID", propagationCaller)
+	// Use propagate
+	replies, err := propagate(roster, msg, msec)
+```
+
+In case you have to broadcast something to all nodes of a roster.
