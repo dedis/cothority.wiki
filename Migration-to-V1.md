@@ -40,7 +40,7 @@ This is a list of new names for methods that you can do with a simple
 
 ```bash
 for oldnew in sda\.:onet. network\.Body:network.Message \ 
-	network.Packet:network.Envelope \
+	network\.Packet:network.Envelope sda\.Conode:onet.Server \
 	UnmarshalRegistered:Unmarshal MarshalRegisteredType:Marshal \
 	RegisterMessage:RegisterHandler RegisterPacketType:RegisterMessage; do
 	find . -name "*go" | xargs perl -pi -e :*oldnew:g
