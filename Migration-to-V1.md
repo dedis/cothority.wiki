@@ -18,7 +18,7 @@ for path in :github.com/dedis/cothority/sda:github.com/dedis/onet: \
 	:github.com/dedis/cothority/network:github.com/dedis/onet/network: \
 	:github.com/dedis/cothority/log:github.com/dedis/onet/log: \
 	:github.com/dedis/cothority/protocols/manage:github.com/dedis/cothority/manage:; do
-		find . -name "*go" | xargs perl -pi -e $path
+		find . -name "*go" | xargs perl -pi -e "s$path"
 done
 ```
 
@@ -31,7 +31,7 @@ If you want your project to depend on V1, here is how to proceed. Please run
 this command only _after_ you did the move to the new libraries.
 
 ```bash
-find . -name "*go" | xargs perl -pi -e :github.com/dedis/onet:gopkg.in/dedis/onet.v1:
+find . -name "*go" | xargs perl -pi -e s:github.com/dedis/onet:gopkg.in/dedis/onet.v1:
 ```
 
 ## Renaming of methods
@@ -39,11 +39,11 @@ find . -name "*go" | xargs perl -pi -e :github.com/dedis/onet:gopkg.in/dedis/one
 This is a list of new names for methods that you can do with a simple
 
 ```bash
-for oldnew in sda\.:onet. network\.Body:network.Message \ 
+for oldnew in sda\.:onet. network\.Body:network.Message \
+	RegisterMessage:RegisterHandler RegisterPacketType:RegisterMessage \
 	network\.Packet:network.Envelope sda\.Conode:onet.Server \
-	UnmarshalRegistered:Unmarshal MarshalRegisteredType:Marshal \
-	RegisterMessage:RegisterHandler RegisterPacketType:RegisterMessage; do
-	find . -name "*go" | xargs perl -pi -e :*oldnew:g
+	UnmarshalRegistered:Unmarshal MarshalRegisteredType:Marshal ; do
+		find . -name "*go" | xargs perl -pi -e s:$oldnew:g
 done
 ```
 
@@ -107,3 +107,13 @@ func propagationCaller(network.Message){
 ```
 
 In case you have to broadcast something to all nodes of a roster.
+
+## Update
+
+Once you changed all those libraries, imports and methods, you're ready to
+update and build again:
+
+```go
+go get -u ./...
+go build .
+```
