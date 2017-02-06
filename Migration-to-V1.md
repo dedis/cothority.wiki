@@ -14,11 +14,15 @@ Some libraries have moved to a new place. Run these commands in the base-directo
 of your project to link to the new libraries:
 
 ```bash
+#!/usr/bin/env bash
+
 for path in :github.com/dedis/cothority/sda:github.com/dedis/onet: \
-	:github.com/dedis/cothority/network:github.com/dedis/onet/network: \
-	:github.com/dedis/cothority/log:github.com/dedis/onet/log: \
-	:github.com/dedis/cothority/protocols/manage:github.com/dedis/cothority/manage:; do
-		find . -name "*go" | xargs perl -pi -e "s$path"
+    :github.com/dedis/cothority/network:github.com/dedis/onet/network: \
+    :github.com/dedis/cothority/log:github.com/dedis/onet/log: \
+    :github.com/dedis/cothority/monitor:github.com/dedis/onet/simul/monitor: \
+    :github.com/dedis/cothority/crypto:github.com/dedis/onet/crypto: \
+    :github.com/dedis/cothority/protocols/manage:github.com/dedis/cothority/manage:; do
+        find . -name "*go" | xargs perl -pi -e "s$path"
 done
 ```
 
@@ -31,6 +35,7 @@ If you want your project to depend on V1, here is how to proceed. Please run
 this command only _after_ you did the move to the new libraries.
 
 ```bash
+
 find . -name "*go" | xargs perl -pi -e s:github.com/dedis/onet:gopkg.in/dedis/onet.v1:
 ```
 
@@ -39,11 +44,18 @@ find . -name "*go" | xargs perl -pi -e s:github.com/dedis/onet:gopkg.in/dedis/on
 This is a list of new names for methods that you can do with a simple
 
 ```bash
-for oldnew in sda\.:onet. network\.Body:network.Message \
-	RegisterMessage:RegisterHandler RegisterPacketType:RegisterMessage \
-	network\.Packet:network.Envelope sda\.Conode:onet.Server \
-	UnmarshalRegistered:Unmarshal MarshalRegisteredType:Marshal ; do
-		find . -name "*go" | xargs perl -pi -e s:$oldnew:g
+
+for oldnew in sda\\.:onet. network\\.Body:network.Message \
+	onet\\.ProtocolRegisterName:onet.GlobalProtocolRegister \
+	network\\.RegisterHandler:network.RegisterMessage \
+	ServerIdentity\\.Addresses:ServerIdentity.Address \
+	CreateProtocolService:CreateProtocol \
+	CreateProtocolSDA:CreateProtocol \
+    RegisterPacketType:RegisterMessage \
+    network\\.Packet:network.Envelope sda\\.Conode:onet.Server \
+    UnmarshalRegistered:Unmarshal MarshalRegisteredType:Marshal ; do
+    	echo replacing $oldnew
+        find . -name "*go" | xargs -n 1 perl -pi -e s:$oldnew:g
 done
 ```
 
@@ -72,6 +84,10 @@ The function given to `context.RegisterHandler` doesn't get the caller's `si`
 anymore, as this was mostly an anonymous random client. The return-value is not
 an `error` anymore, but a `ClientError` that can also return a numerical error-
 code that can be tested in the caller.
+
+You can use `onet.NewClientError` to convert an `error` into a `ClientError` or
+`onet.NewClientErrorCode` to return an error with a code. If you chose the latter
+option, you're only allowed to return error-codes from 4200 to 4999, included.
 
 * Old: `reply, err := c.Send(dst, msg)`
 * New: `cerr := c.SendProtobuf(dst, msg, *reply)`
