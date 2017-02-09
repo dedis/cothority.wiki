@@ -11,16 +11,17 @@ easily go back!
 ## Moving of libraries
 
 Some libraries have moved to a new place. Run these commands in the base-directory
-of your project to link to the new libraries:
+of your project to link to the new libraries. This will also update all your
+dependencies to `onet.v1` and `crypto.v0`.
 
 ```bash
 #!/usr/bin/env bash
 
-for path in :github.com/dedis/cothority/sda:github.com/dedis/onet: \
-    :github.com/dedis/cothority/network:github.com/dedis/onet/network: \
-    :github.com/dedis/cothority/log:github.com/dedis/onet/log: \
-    :github.com/dedis/cothority/monitor:github.com/dedis/onet/simul/monitor: \
-    :github.com/dedis/cothority/crypto:github.com/dedis/onet/crypto: \
+for path in :github.com/dedis/cothority/sda:gopkg.in/dedis/onet.v1: \
+    :github.com/dedis/cothority/network:gopkg.in/dedis/onet.v1/network: \
+    :github.com/dedis/cothority/log:gopkg.in/dedis/onet.v1/log: \
+    :github.com/dedis/cothority/monitor:gopkg.in/dedis/onet.v1/simul/monitor: \
+    :github.com/dedis/cothority/crypto:gopkg.in/dedis/onet.v1/crypto: \
     :github.com/dedis/crypto:gopkg.in/dedis/crypto.v0: \
     :github.com/dedis/cothority/protocols/manage:github.com/dedis/cothority/manage:; do
         find . -name "*go" | xargs perl -pi -e "s$path"
@@ -29,16 +30,6 @@ done
 
 In general, protocols, services, and apps moved from `dedis/cothority/(protocols|services|app)/*`
 directly in the root-directory of `dedis/cothority`
-
-## Depend on V1
-
-If you want your project to depend on V1, here is how to proceed. Please run
-this command only _after_ you did the move to the new libraries.
-
-```bash
-
-find . -name "*go" | xargs perl -pi -e s:github.com/dedis/onet:gopkg.in/dedis/onet.v1:
-```
 
 ## Renaming of methods
 
