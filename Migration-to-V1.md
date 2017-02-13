@@ -23,7 +23,7 @@ for path in :github.com/dedis/cothority/sda:gopkg.in/dedis/onet.v1: \
     :github.com/dedis/cothority/monitor:gopkg.in/dedis/onet.v1/simul/monitor: \
     :github.com/dedis/cothority/crypto:gopkg.in/dedis/onet.v1/crypto: \
     :github.com/dedis/crypto:gopkg.in/dedis/crypto.v0: \
-    :github.com/dedis/cothority/protocols/manage:github.com/dedis/cothority/manage:; do
+    :github.com/dedis/cothority/protocols/manage:gopkg.in/dedis/cothority.v1/manage:; do
         find . -name "*go" | xargs perl -pi -e "s$path"
 done
 ```
