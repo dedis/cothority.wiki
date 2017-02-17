@@ -12,7 +12,7 @@ easily go back!
 
 Some libraries have moved to a new place. Run these commands in the base-directory
 of your project to link to the new libraries. This will also update all your
-dependencies to `onet.v1` and `crypto.v0`.
+dependencies to `onet.v1`, `crypto.v0`, and `cothority.v1`.
 
 ```bash
 #!/usr/bin/env bash
@@ -23,7 +23,7 @@ for path in :github.com/dedis/cothority/sda:gopkg.in/dedis/onet.v1: \
     :github.com/dedis/cothority/monitor:gopkg.in/dedis/onet.v1/simul/monitor: \
     :github.com/dedis/cothority/crypto:gopkg.in/dedis/onet.v1/crypto: \
     :github.com/dedis/crypto:gopkg.in/dedis/crypto.v0: \
-    :github.com/dedis/cothority/protocols/manage:gopkg.in/dedis/cothority.v1/manage:; do
+    :github.com/dedis/cothority/protocols/manage:gopkg.in/dedis/cothority.v1/messaging:; do
         find . -name "*go" | xargs perl -pi -e "s$path"
 done
 ```
@@ -37,7 +37,9 @@ This is a list of new names for methods that you can do with a simple
 
 ```bash
 
-for oldnew in sda\\.:onet. network\\.Body:network.Message \
+for oldnew in sda\\.:onet. \
+	manage\\.:messaging. \
+	network\\.Body:network.Message \
 	onet\\.ProtocolRegisterName:onet.GlobalProtocolRegister \
 	network\\.RegisterHandler:network.RegisterMessage \
 	ServerIdentity\\.Addresses:ServerIdentity.Address \
