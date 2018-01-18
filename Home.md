@@ -65,7 +65,7 @@ the project:
 - To start a new project by developing and integrating a new protocol, have a look at
 	the [Cothority Template](https://github.com/cothority/template/wiki)
 - To participate as a core-developer, go to 
-	[Cothority Network Library](https://github.com/cothority/conet/wiki)
+	[Cothority Network Library](https://github.com/dedis/onet/wiki)
 	
 ## Versioning
 
