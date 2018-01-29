@@ -15,7 +15,6 @@ The following client applications are available:
 * [[CoSi]] - Request and verify collective signatures 
 * [[Cisc]] - Manage *Cisc identity skipchains*, permissioned blockchain-based key/value storages for organizing idenities (e.g., SSH-keys)
 * [[PoP]] - Create proof-of-personhood tokens
-* [[Guard]] - Store passwords using threshold cryptography
 * [[Status]] - Query conode status
 
 ## Services
@@ -25,8 +24,6 @@ of those services:
 
 * [[Service_CoSi]] - Collective Signing, where you can submit a hash of a document and 
 get a collective signature on it
-* [[Service_Guard]] - framework to allow distributed encryption and decryption
-of passwords without a useless central database, if hacked
 * [[Service_Identity]] - Cisc Identity Skipchain, a distributed key/value storage handled by 
 a permissioned, personal blockchain with an SSH-plugin
 * [[Service_SkipChain]] - a permissioned blockchain for storing arbitrary data
