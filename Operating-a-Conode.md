@@ -49,7 +49,7 @@ In order to facilitate IP address switches, it is recommended that the public IP
 
 You can keep both servers running, and use scp to move the DB file from conode-live to conode-standby. Both servers should have the same private.toml file, which includes the line `Address = "tcp://10.0.0.1:6879"`
 
-In the event that conode-live is down and unrecoverable, you can add 10.0.0.1 as a secondary address to conode-standby and start the conode on it (note: from this moment on, you must be sure that conode-live does not reboot, or if it does, that it *does not* have the secondary address on it anymore).
+In the event that conode-live is down and unrecoverable, you can add 10.0.0.1 as a secondary address to conode-standby and start the conode on it. From this moment on, you must be sure that conode-live does not boot, or if it does, that it *does not* have the secondary address on it anymore. You could do so by not adding the secondary address to boot-time configs, and only move it manually.
 
 The address 10.0.0.1 will be in the Roster of any skipchains, and nodes which are following that skipchain will still be able to contact the leader, even if it is now running on a different underlying server.
 
