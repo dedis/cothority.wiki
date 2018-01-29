@@ -8,6 +8,8 @@ If you have questions or remarks on the cothority project, feel free to reach ou
 
 The [[conode]] is a server application from which collective authorities are built that in turn run decentralized protocols and provide services to clients.
 
+For notes on operating a production-quality conode: [[Operating the Conode]]
+
 ## Applications
 
 The following client applications are available: 
