@@ -55,7 +55,9 @@ The address 10.0.0.1 will be in the Roster of any skipchains, and nodes which ar
 
 TODO: Linus add notes here about how DNS resolution works with this.
 
-## Catch up behavior
+## Catch-up Behavior
+
+(This section applies to the [[Skipchain Service]](https://github.com/dedis/cothority/wiki/Service:-SkipChain), and to any service which depends on Skipchains.)
 
 If the conode is a follower for a given skipchain, then when it is asked to add a block onto that skipchain by the leader, it will contact other nodes in the last known roster for that skipchain in order to get copies of blocks that it is missing. Once it has followed the skipchain to the latest block mentioned in the proposed update, it will add the proposed block.
 
