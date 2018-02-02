@@ -53,7 +53,7 @@ In the event that conode-live is down and unrecoverable, you can add 10.0.0.1 as
 
 The address 10.0.0.1 will be in the Roster of any skipchains, and nodes which are following that skipchain will still be able to contact the leader, even if it is now running on a different underlying server.
 
-TODO: Linus add notes here about how DNS resolution works with this.
+Note: The address part of a server identity has name resolution applied to it. Thus it would be possible to set the roster of a skipchain to include a server identity like "tcp://conode-master.example.com:6979" and then change the definition of conode-master.example.com in DNS in order to change the IP address of the master.
 
 ## Catch-up Behavior
 
