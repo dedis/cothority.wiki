@@ -13,8 +13,6 @@ The first time you run `run_conode.sh public` it will set up a new conode. Subse
 You should run it as a non-root user.
 It can also be run from a Docker image (documentation to come, when Dockerfile is merged from the other repository to here).
 
-TODO: Linus adds notes here how to use cisc to join the public network.
-
 ## Configuration
 
 The setup routine writes the config files into $HOME/.config/conode on Linux ($HOME/Library/conode on MacOS, %USERPROFILE%/AppData/Local/Conode).
