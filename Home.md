@@ -14,11 +14,11 @@ For notes on operating a production-quality conode: [[Operating a Conode]]
 
 The following client applications are available: 
 
-* [[CoSi]] - Request and verify collective signatures 
+* [[CoSi]] - Request and verify collective signatures created by any subset of conodes
 * [[Cisc]] - Manage *Cisc identity skipchains*, permissioned blockchain-based key/value storages for organizing idenities (e.g., SSH-keys)
-* [[PoP]] - Create proof-of-personhood tokens
-* [[Scmgr]] - Skipchain Manager
-* [[Status]] - Query conode status
+* [[PoP]] - Create proof-of-personhood tokens by starting a pop-party, registering attendees and creating a final token. All attendees will be able to authenticate as an anonymous member of the group
+* [[Scmgr]] - Skipchain Manager to set up and configure skipchains
+* [[Status]] - Query conode status and find up what services a conode is running
 
 ## Services
 
@@ -35,21 +35,17 @@ if a consensus of a group of nodes is found
 
 ## Protocols
 
-This is a list of available protocols in the conode-repo:
+Services use protocols to communicate and to get things done. A protocol involves one or more conodes and has a limited lifespan. Most of the protocols are backed up by a research paper.
 
-* [[Protocol_CoSi]] - Collective Signing. Creates an aggregate Schnorr signature in a
+* [[Protocol_CoSi]] - Collective Signing. Creates an aggregated Schnorr signature in a
  tree over 1'000s of nodes
 * [[Protocol_Example]] - example-protocols demonstrating the use of handlers and
  channels when writing protocols
-* [[Protocol_ByzCoin]] - inspired by Bitcoin-NG. Uses BFTCoSi to add microblocks
 * [[Protocol_RandHound]] - generate verifiable random numbers
-* BFTCoSi - Byzantine Fault Tolerant Collective Signing - implements PBFT by
-  having first a commit-round, followed by a signing-round
-* JVSS - Joint Verifiable Secret Sharing - distribute a secret
-between different nodes, then sign and verify signatures in a distributed way
+* [[Protocol_BFTCoSi]] - Byzantine Fault Tolerant Collective Signing - implements PBFT by
+  having first a prepare-round, followed by a commit-round
 * Messaging - used by other services or protocols when messages
 need to be sent to other nodes
-* Ntree - naive tree signing schemes to compare with CoSi
 
 ## Simulations
 
@@ -63,15 +59,30 @@ Be sure also to check out the following documentation of the other parts of
 the project:
 
 - To start a new project by developing and integrating a new protocol, have a look at
-	the [Cothority Template](https://github.com/cothority/template/wiki)
+	the [Cothority Template](https://github.com/cothority_template/template/wiki)
 - To participate as a core-developer, go to 
 	[Cothority Network Library](https://github.com/dedis/onet/wiki)
 	
 ## Versioning
 
-The actual version of the Cothority and the ONet are V1.0. The master-branches
+We started to work on a 6-monthly cycle, synched up with the semesters at EPFL. From
+March to August we keep changes on the master-branch non-API breaking. Master and the
+current version (gopkg.in/dedis/cothority.v1) are kept in sync. In September,
+we allow API-breaking changes in master and only selectively update the stable branch.
+End of February we freeze the current development in a stable branch and start again a
+non-breaking period of 6 months.
+
+The actual version of the Cothority and the ONet are V1.2. The master-branches
 of both repositories should be regarded as unstable and in flux. If you have
 an old project from pre-V1.0, you can find information about [[Migration to V1]].
+
+## Roadmap
+
+A short overview of the next big steps we're preparing:
+- Very soon - kyber 1.0!
+- End of February '18 - Start of v2 for cothority and onet
+- March/April '18 - updated blockchain framework
+- May '18 - evoting at EPFL
 
 # License
 
