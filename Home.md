@@ -13,7 +13,7 @@ For notes on operating a production-quality conode: [[Operating a Conode]]
 ## Webpages
 
 We do have two webpages showing off part of our cothority network:
-- [Random Beacon](https://pulsar.dedis.ch)
+- [Random Beacon](https://pulsar.dedis.ch) publicly verifiable random numbers
 - [Cothority overview](https://status.dedis.ch) of the long-term running hosts
 
 ## Applications
