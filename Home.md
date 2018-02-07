@@ -17,17 +17,18 @@ The following client applications are available:
 * [[CoSi]] - Request and verify collective signatures 
 * [[Cisc]] - Manage *Cisc identity skipchains*, permissioned blockchain-based key/value storages for organizing idenities (e.g., SSH-keys)
 * [[PoP]] - Create proof-of-personhood tokens
+* [[Scmgr]] - Skipchain Manager
 * [[Status]] - Query conode status
 
 ## Services
 
-Most of the apps rely on a service. You can find more information in the `api.go`
-of those services:
+Most of the apps rely on a service. If you want to directly interact with one of our services over the websockets port, you can find more information for every service here:
 
 * [[Service_CoSi]] - Collective Signing, where you can submit a hash of a document and 
 get a collective signature on it
 * [[Service_Identity]] - Cisc Identity Skipchain, a distributed key/value storage handled by 
 a permissioned, personal blockchain with an SSH-plugin
+* [[Service_PoP]] - Proof of personhood
 * [[Service_SkipChain]] - a permissioned blockchain for storing arbitrary data
 if a consensus of a group of nodes is found
 * [[Service_Status]] - returns the status of a conode
