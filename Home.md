@@ -39,8 +39,6 @@ Services use protocols to communicate and to get things done. A protocol involve
 
 * [[Protocol_CoSi]] - Collective Signing. Creates an aggregated Schnorr signature in a
  tree over 1'000s of nodes
-* [[Protocol_Example]] - example-protocols demonstrating the use of handlers and
- channels when writing protocols
 * [[Protocol_RandHound]] - generate verifiable random numbers
 * [[Protocol_BFTCoSi]] - Byzantine Fault Tolerant Collective Signing - implements PBFT by
   having first a prepare-round, followed by a commit-round
