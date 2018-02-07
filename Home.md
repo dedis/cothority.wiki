@@ -10,6 +10,12 @@ The [[conode]] is a server application from which collective authorities are bui
 
 For notes on operating a production-quality conode: [[Operating a Conode]]
 
+## Webpages
+
+We do have two webpages showing off part of our cothority network:
+- [Random Beacon](https://pulsar.dedis.ch)
+- [Cothority overview](https://status.dedis.ch) of the long-term running hosts
+
 ## Applications
 
 The following client applications are available: 
