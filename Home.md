@@ -21,7 +21,7 @@ We do have two webpages showing off part of our cothority network:
 The following client applications are available: 
 
 * [[CoSi]] - Request and verify collective signatures created by any subset of conodes
-* [[Cisc]] - Manage *Cisc identity skipchains*, permissioned blockchain-based key/value storages for organizing idenities (e.g., SSH-keys)
+* [Cisc](https://github.com/dedis/cothority/blob/master/cisc/README.md) - Manage *Cisc identity skipchains*, permissioned blockchain-based key/value storages for organizing idenities (e.g., SSH-keys)
 * [[PoP]] - Create proof-of-personhood tokens by starting a pop-party, registering attendees and creating a final token. All attendees will be able to authenticate as an anonymous member of the group
 * [[Scmgr]] - Skipchain Manager to set up and configure skipchains
 * [[Status]] - Query conode status and find up what services a conode is running
