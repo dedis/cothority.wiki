@@ -15,7 +15,7 @@ It can also be run from a Docker image (documentation to come, when Dockerfile i
 
 ## Configuration
 
-The setup routine writes the config files into $HOME/.config/conode on Linux ($HOME/Library/conode on MacOS, %USERPROFILE%/AppData/Local/Conode).
+The setup routine writes the config files into $HOME/.config/conode on Linux ($HOME/Library/conode on MacOS, %USERPROFILE%/AppData/Local/Conode on Windows).
 
 The private.toml file holds the server config, including the private key. It also includes the server's public address on the network. The server will listen to this port, as well as to this port + 1 (for websocket connections).
 
