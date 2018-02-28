@@ -3,8 +3,8 @@
 The conode can be installed and started like this:
 
 ```
-go get gopkg.in/dedis/cothority.v1
-cd $(go env GOPATH)/src/gopkg.in/dedis/cothority.v1/conode
+go get github.com/dedis/cothority
+cd $(go env GOPATH)/src/github.com/dedis/cothority/conode
 ./run_conode.sh public
 ```
 
